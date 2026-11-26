@@ -1,4 +1,3 @@
-
 <!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
 <jasperReport name="Muhammad Fauzi" language="java" columnCount="1" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d7e2fffb-eb48-4253-8101-b45ef3c31add">
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
@@ -15,7 +14,7 @@
 	<field name="user.username" class="java.lang.String"/>
 	<field name="stiker.jenis" class="java.lang.String"/>
 	<field name="stiker.warna" class="java.lang.String"/>
-	<field name="stiker.ukuran" class="java.lang.String"/>
+	<field name="stiker.ukuran" class="java.lang.Integer"/>
 	<field name="jumlah" class="java.lang.Integer"/>
 	<field name="totalHarga" class="java.lang.Double"/>
 	<field name="status" class="java.lang.String"/>
