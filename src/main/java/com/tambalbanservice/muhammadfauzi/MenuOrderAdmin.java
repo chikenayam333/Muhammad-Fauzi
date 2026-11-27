@@ -16,6 +16,7 @@ private StikerDao stikerDao;
     public MenuOrderAdmin() {
         initComponents();
         setLocationRelativeTo(null);
+        aturTampilan();
 
         orderDao = SpringContext.getBean(OrderDao.class);
         stikerDao = SpringContext.getBean(StikerDao.class);
@@ -36,9 +37,9 @@ private void loadTabelOrder() {
         }
     };
     for (OrderEntity o : orderDao.semua()) {
-        model.addRow(new Object[]{o.getId(), o.getUser().getUsername(),
+            model.addRow(new Object[]{o.getId(), o.getUser().getUsername(),
                 o.getStiker().getJenis(), o.getStiker().getWarna(),
-                o.getStiker().getUkuran(), o.getJumlah(), o.getTotalHarga(),
+                o.getStiker().getUkuran() + " meter", o.getJumlah(), o.getTotalHarga(),
                 o.getStatus(),
                 o.getEstimasiHari() == null ? "-" : o.getEstimasiHari(),
                 o.getGambarPath() == null ? "Tidak ada" : "Ada"});
@@ -59,6 +60,34 @@ kolom.getColumn(9).setPreferredWidth(120);
 
 
 }
+
+private void aturTampilan() {
+        java.awt.Color biru = new java.awt.Color(33, 111, 219);
+        java.awt.Color latar = new java.awt.Color(236, 242, 249);
+        java.awt.Color merah = new java.awt.Color(200, 60, 60);
+        java.awt.Font tebal = new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12);
+
+        getContentPane().setBackground(latar);
+
+        // judul "DAFTAR ORDER" (sesuaikan nama variabelnya, lihat catatan di bawah)
+        jLabel1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 22));
+        jLabel1.setForeground(biru);
+
+        // tombol
+        btnSimpan.setBackground(biru);
+        btnSimpan.setForeground(java.awt.Color.WHITE);
+        btnSimpan.setFont(tebal);
+        btnLihatGambar.setBackground(java.awt.Color.WHITE);
+        btnKembali.setBackground(merah);
+        btnKembali.setForeground(java.awt.Color.WHITE);
+        btnKembali.setFont(tebal);
+
+        // tabel
+        tblOrder.setRowHeight(24);
+        tblOrder.getTableHeader().setBackground(biru);
+        tblOrder.getTableHeader().setForeground(java.awt.Color.WHITE);
+        tblOrder.getTableHeader().setFont(tebal);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.

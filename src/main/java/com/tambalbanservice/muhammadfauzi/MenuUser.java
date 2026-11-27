@@ -25,6 +25,7 @@ public MenuUser() {
     public MenuUser(UserEntity user) {
         initComponents();
         setLocationRelativeTo(null);
+        aturTampilan();
         this.userLogin = user;
 
         stikerDao = SpringContext.getBean(StikerDao.class);
@@ -36,7 +37,7 @@ public MenuUser() {
 
 private void loadTabelStok() {
     javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel(
-            new Object[]{"ID", "Jenis", "Warna", "Ukuran", "Harga", "Stok"}, 0) {
+            new Object[]{"ID", "Jenis", "Warna", "Ukuran", "Harga/meter", "Stok"}, 0)  {
         @Override
         public boolean isCellEditable(int row, int column) {
             return false;
@@ -44,7 +45,7 @@ private void loadTabelStok() {
     };
     for (StikerEntity s : stikerDao.semua()) {
         model.addRow(new Object[]{s.getId(), s.getJenis(), s.getWarna(),
-                s.getUkuran(), s.getHarga(), s.getStok()});
+                s.getUkuran() + " meter", s.getHarga(), s.getStok()});
     }
     tblStok.setModel(model);
 }
@@ -61,8 +62,8 @@ private void loadTabelOrder() {
         for (OrderEntity o : orderDao.cariByUser(userLogin.getId())) {
             String estimasi = (o.getEstimasiHari() == null)
                     ? "Belum ditentukan" : o.getEstimasiHari() + " hari";
-            model.addRow(new Object[]{o.getId(), o.getStiker().getJenis(),
-                    o.getStiker().getWarna(), o.getStiker().getUkuran(),
+                  model.addRow(new Object[]{o.getId(), o.getStiker().getJenis(),
+                    o.getStiker().getWarna(), o.getStiker().getUkuran() + " meter",
                     o.getJumlah(), o.getTotalHarga(), o.getStatus(), estimasi});
         }
     }
@@ -79,6 +80,36 @@ kolom.getColumn(6).setPreferredWidth(90);   // Status
 kolom.getColumn(7).setPreferredWidth(140);  // Estimasi
 
 }
+
+private void aturTampilan() {
+        java.awt.Color biru = new java.awt.Color(33, 111, 219);
+        java.awt.Color latar = new java.awt.Color(236, 242, 249);
+        java.awt.Color merah = new java.awt.Color(200, 60, 60);
+        java.awt.Font tebal = new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12);
+
+        getContentPane().setBackground(latar);
+
+        // judul "MENU USER" (sesuaikan nama variabelnya, lihat catatan di bawah)
+        jLabel1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 22));
+        jLabel1.setForeground(biru);
+
+        // tombol
+        btnPesan.setBackground(biru);
+        btnPesan.setForeground(java.awt.Color.WHITE);
+        btnPesan.setFont(tebal);
+        btnPilihGambar.setBackground(java.awt.Color.WHITE);
+        Logout.setBackground(merah);
+        Logout.setForeground(java.awt.Color.WHITE);
+        Logout.setFont(tebal);
+
+        // tabel
+        for (javax.swing.JTable t : new javax.swing.JTable[]{tblStok, tblOrder}) {
+            t.setRowHeight(24);
+            t.getTableHeader().setBackground(biru);
+            t.getTableHeader().setForeground(java.awt.Color.WHITE);
+            t.getTableHeader().setFont(tebal);
+        }
+    }
 
 
     /**
@@ -197,21 +228,20 @@ kolom.getColumn(7).setPreferredWidth(140);  // Estimasi
                         .addContainerGap()
                         .addComponent(Logout))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(357, 357, 357)
-                        .addComponent(jLabel2))
-                    .addGroup(layout.createSequentialGroup()
                         .addGap(292, 292, 292)
                         .addComponent(jLabel5)
                         .addGap(331, 331, 331)
-                        .addComponent(jLabel6)))
+                        .addComponent(jLabel6))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(544, 544, 544)
+                        .addComponent(jLabel2)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
                 .addComponent(jLabel2)
-                .addGap(11, 11, 11)
+                .addGap(17, 17, 17)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel5)
                     .addComponent(jLabel6))
@@ -297,10 +327,12 @@ kolom.getColumn(7).setPreferredWidth(140);  // Estimasi
         return;
     }
 
-    double total = stiker.getHarga() * jumlah;
+    double total = stiker.getHarga() * stiker.getUkuran() * jumlah;
     int yakin = javax.swing.JOptionPane.showConfirmDialog(this,
-            "Total harga: Rp " + String.format("%,.0f", total) + "\nLanjutkan pesanan?",
-            "Konfirmasi", javax.swing.JOptionPane.YES_NO_OPTION);
+        "Rincian: Rp " + String.format("%,.0f", stiker.getHarga())
+        + " x " + stiker.getUkuran() + " meter x " + jumlah
+        + "\nTotal harga: Rp " + String.format("%,.0f", total)
+        + "\nLanjutkan pesanan?", "Konfirmasi", javax.swing.JOptionPane.YES_NO_OPTION);
     if (yakin != javax.swing.JOptionPane.YES_OPTION) {
         return;
     }

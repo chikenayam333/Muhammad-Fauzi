@@ -19,6 +19,7 @@ public class MenuAdmin extends javax.swing.JFrame {
     public MenuAdmin() {
         initComponents();
         setLocationRelativeTo(null);
+        aturTampilan();
 
         stikerDao = SpringContext.getBean(StikerDao.class);
         orderDao = SpringContext.getBean(OrderDao.class);
@@ -49,6 +50,51 @@ private void bersihkanForm() {
     txtStok.setText("");
     tblStiker.clearSelection();
 }
+
+private void aturTampilan() {
+        java.awt.Color biru = new java.awt.Color(33, 111, 219);
+        java.awt.Color latar = new java.awt.Color(236, 242, 249);
+        java.awt.Color merah = new java.awt.Color(200, 60, 60);
+        java.awt.Color hijau = new java.awt.Color(40, 150, 90);
+        java.awt.Font tebal = new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12);
+
+        // latar form dan panel isian/tabel
+        getContentPane().setBackground(latar);
+        jPanel2.setBackground(latar);
+
+        // judul
+        jLabel1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 22));
+        jLabel1.setForeground(biru);
+        jLabel2.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
+        jLabel2.setForeground(biru);
+
+        // tombol
+        btnTambah.setBackground(biru);
+        btnTambah.setForeground(java.awt.Color.WHITE);
+        btnTambah.setFont(tebal);
+        btnUbah.setBackground(biru);
+        btnUbah.setForeground(java.awt.Color.WHITE);
+        btnUbah.setFont(tebal);
+        btnHapus.setBackground(merah);
+        btnHapus.setForeground(java.awt.Color.WHITE);
+        btnHapus.setFont(tebal);
+        btnBersihkan.setBackground(java.awt.Color.WHITE);
+        btnLaporan.setBackground(hijau);
+        btnLaporan.setForeground(java.awt.Color.WHITE);
+        btnLaporan.setFont(tebal);
+        btnDaftarOrder.setBackground(biru);
+        btnDaftarOrder.setForeground(java.awt.Color.WHITE);
+        btnDaftarOrder.setFont(tebal);
+        Logout.setBackground(merah);
+        Logout.setForeground(java.awt.Color.WHITE);
+        Logout.setFont(tebal);
+
+        // tabel
+        tblStiker.setRowHeight(24);
+        tblStiker.getTableHeader().setBackground(biru);
+        tblStiker.getTableHeader().setForeground(java.awt.Color.WHITE);
+        tblStiker.getTableHeader().setFont(tebal);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.

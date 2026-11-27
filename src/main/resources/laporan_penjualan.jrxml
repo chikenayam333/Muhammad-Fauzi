@@ -79,7 +79,7 @@
 			</element>
 			<element kind="textField" uuid="325cfb23-bc48-4663-9b52-f91268626e18" x="390" y="10" width="80" height="30">
 				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a13d6ec1-e366-4e97-875a-1e031b16e209"/>
-				<expression><![CDATA[$F{stiker.ukuran}]]></expression>
+				<expression><![CDATA[$F{stiker.ukuran}  + " meter "]]></expression>
 			</element>
 			<element kind="textField" uuid="53ba4fec-ad69-4494-b306-d0008f142b91" x="500" y="10" width="60" height="30">
 				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="32471d03-0b53-472b-aec3-17fecc900811"/>
