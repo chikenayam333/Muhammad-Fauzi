@@ -89,7 +89,7 @@ private void aturTampilan() {
 
         getContentPane().setBackground(latar);
 
-        // judul "MENU USER" (sesuaikan nama variabelnya, lihat catatan di bawah)
+        
         jLabel1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 22));
         jLabel1.setForeground(biru);
 
